@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escape from Mars — Junior High Math Adventure</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23d95b38'/%3E%3Ccircle cx='11' cy='12' r='3' fill='%23b23f23'/%3E%3Ccircle cx='21' cy='19' r='4' fill='%23b23f23'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="/escape-from-mars/assets/app-BY3Ple8B.js"></script>
+  <link rel="stylesheet" crossorigin href="/escape-from-mars/assets/style-MoYiUZBX.css">
+</head>
+<body>
+  <main class="game">
+    <header class="game-header">
+      <h1 id="game-title" tabindex="-1"><span id="title-prefix">Escape from </span><span class="title-planet">Mars</span></h1>
+      <p class="version-label" data-i18n="appVersion">Version 2.0</p>
+      <div class="language-picker">
+        <label for="interface-language" data-i18n="language">Interface language</label>
+        <select id="interface-language">
+          <option value="en" lang="en">English</option>
+          <option value="zh" lang="zh-Hans">中文</option>
+        </select>
+      </div>
+    </header>
+    <p id="storage-notice" class="storage-notice" role="status" hidden></p>
+    <nav class="home-screen" id="home-screen" aria-label="Main Menu" data-i18n-label="menu">
+      <div class="mars-horizon" aria-hidden="true"></div>
+      <div class="home-title-bar">
+        <h2 data-i18n="subtitle">Junior High Math Adventure</h2>
+        <p class="author-badge" data-i18n="authorAttribution">© Created by alex-runqian-guo</p>
+      </div>
+      <div class="mode-grid">
+        <div class="mode-card">
+          <button type="button" id="start-adventure" data-i18n="adventure">Adventure Mode</button>
+          <p data-i18n="adventureIntro">Travel through ten chapters and solve math challenges to leave Mars.</p>
+        </div>
+        <div class="mode-card">
+          <button type="button" id="start-practice" class="secondary" data-i18n="practice">Practice Mode</button>
+          <p data-i18n="practiceIntro">Choose a grade and topic to practice at your own pace.</p>
+        </div>
+        <div class="mode-card">
+          <button type="button" id="start-review" class="secondary" data-i18n="review">Wrong Answer Review</button>
+          <p data-i18n="reviewIntro">Retry missed questions and revisit questions you have mastered.</p>
+        </div>
+        <div class="mode-card">
+          <button type="button" id="start-dashboard" class="secondary" data-i18n="dashboard">Learning Dashboard</button>
+          <p data-i18n="dashboardIntro">See your attempts, accuracy, and recent sessions.</p>
+        </div>
+      </div>
+      <p class="local-info" data-i18n="localInfo">Progress is saved in this browser on this device. Clearing browser storage can erase it. Other browsers and devices keep separate records.</p>
+    </nav>
+    <section id="expedition-screen" aria-labelledby="expedition-title" hidden>
+      <div class="screen-toolbar">
+        <h2 id="expedition-title" tabindex="-1" data-i18n="adventure">Adventure Mode</h2>
+        <div class="screen-actions">
+          <button type="button" id="expedition-settings" class="secondary" data-i18n="expeditionSetup" hidden>Adventure Menu</button>
+          <button type="button" id="expedition-home" class="secondary" data-i18n="home">Return to Main Menu</button>
+        </div>
+      </div>
+      <p id="expedition-recovery" class="storage-notice" role="status" hidden></p>
+      <div id="expedition-setup">
+        <p id="expedition-saved"></p>
+        <button type="button" id="expedition-resume" data-i18n="expeditionResume" hidden>Resume Adventure</button>
+        <form id="expedition-setup-form">
+          <fieldset id="expedition-grade" class="selection-field">
+            <legend data-i18n="expeditionGrade">Grade</legend>
+            <div class="grade-cards">
+              <label class="grade-card grade-seven"><input type="radio" name="grade" value="7">
+                <span class="grade-badge" aria-hidden="true">7</span><span data-i18n="expeditionGrade7">Grade 7</span>
+              </label>
+              <label class="grade-card grade-eight"><input type="radio" name="grade" value="8">
+                <span class="grade-badge" aria-hidden="true">8</span><span data-i18n="expeditionGrade8">Grade 8</span>
+              </label>
+              <label class="grade-card grade-nine"><input type="radio" name="grade" value="9">
+                <span class="grade-badge" aria-hidden="true">9</span><span data-i18n="expeditionGrade9">Grade 9</span>
+              </label>
+              <label class="grade-card grade-all"><input type="radio" name="grade" value="all" checked>
+                <span class="grade-badge" aria-hidden="true">7–9</span><span data-i18n="expeditionGradeAll">All Grades</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset id="expedition-mission" class="selection-field" aria-describedby="expedition-mission-detail">
+            <legend data-i18n="expeditionMission">Mission</legend>
+            <div class="mission-cards">
+              <label class="mission-card mission-explorer">
+                <input type="radio" name="mission" value="Explorer" aria-labelledby="mission-explorer-en mission-explorer-zh" aria-describedby="mission-explorer-ratio" checked>
+                <span class="mission-portrait">
+                  <img src="/escape-from-mars/assets/mission-selection/explorer.webp" width="448" height="460" alt="">
+                  <video data-src="assets/mission-selection/explorer.webm" poster="/escape-from-mars/assets/mission-selection/explorer.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+                </span>
+                <span class="mission-caption">
+                  <span class="mission-insignia" aria-hidden="true">◇</span>
+                  <strong id="mission-explorer-en" lang="en">Explorer</strong>
+                  <span id="mission-explorer-zh" lang="zh-Hans">初级探险者</span>
+                  <span class="mission-ratio" id="mission-explorer-ratio"></span>
+                </span>
+              </label>
+              <label class="mission-card mission-commander">
+                <input type="radio" name="mission" value="Commander" aria-labelledby="mission-commander-en mission-commander-zh" aria-describedby="mission-commander-ratio">
+                <span class="mission-portrait">
+                  <img src="/escape-from-mars/assets/mission-selection/commander.webp" width="448" height="460" alt="">
+                  <video data-src="assets/mission-selection/commander.webm" poster="/escape-from-mars/assets/mission-selection/commander.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+                </span>
+                <span class="mission-caption">
+                  <span class="mission-insignia" aria-hidden="true">✧</span>
+                  <strong id="mission-commander-en" lang="en">Commander</strong>
+                  <span id="mission-commander-zh" lang="zh-Hans">标准指挥官</span>
+                  <span class="mission-ratio" id="mission-commander-ratio"></span>
+                </span>
+              </label>
+              <label class="mission-card mission-legend">
+                <input type="radio" name="mission" value="Legend" aria-labelledby="mission-legend-en mission-legend-zh" aria-describedby="mission-legend-ratio">
+                <span class="mission-portrait">
+                  <img src="/escape-from-mars/assets/mission-selection/legend.webp" width="448" height="460" alt="">
+                  <video data-src="assets/mission-selection/legend.webm" poster="/escape-from-mars/assets/mission-selection/legend.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+                </span>
+                <span class="mission-caption">
+                  <span class="mission-insignia" aria-hidden="true">★</span>
+                  <strong id="mission-legend-en" lang="en">Legend</strong>
+                  <span id="mission-legend-zh" lang="zh-Hans">传奇挑战者</span>
+                  <span class="mission-ratio" id="mission-legend-ratio"></span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <p id="expedition-mission-detail" aria-live="polite"></p>
+          <div class="actions">
+            <button type="submit" id="expedition-new" data-i18n="expeditionNew">Start New Adventure</button>
+            <button type="button" class="secondary" id="expedition-motion" aria-pressed="false"></button>
+          </div>
+          <p id="expedition-error" role="status"></p>
+        </form>
+      </div>
+      <div id="expedition-play" hidden>
+        <p id="expedition-progress" class="expedition-progress" role="status"></p>
+        <div id="expedition-cinematic" class="expedition-cinema" hidden></div>
+        <div id="expedition-scene"></div>
+        <div id="expedition-question-host"></div>
+        <button type="button" id="expedition-begin" data-i18n="expeditionBegin" hidden>Begin Chapter Challenges</button>
+        <button type="button" id="expedition-next-chapter" data-i18n="expeditionNextChapter" hidden>Continue to Next Chapter</button>
+        <section id="expedition-summary" aria-labelledby="expedition-summary-title" hidden>
+          <h3 id="expedition-summary-title" tabindex="-1" data-i18n="expeditionDeparture">Mission Complete</h3>
+          <p id="expedition-summary-settings"></p>
+          <p id="expedition-summary-results"></p>
+          <div class="actions">
+            <button type="button" id="expedition-review" data-i18n="review">Wrong Answer Review</button>
+            <button type="button" id="expedition-again" class="secondary" data-i18n="playAgain">Play Again</button>
+            <button type="button" id="expedition-summary-home" class="secondary" data-i18n="home">Return to Main Menu</button>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="practice-screen" id="practice-screen" aria-labelledby="practice-title" hidden>
+      <div class="screen-toolbar">
+        <h2 id="practice-title" tabindex="-1" data-i18n="practice">Practice Mode</h2>
+        <button type="button" class="secondary" id="practice-home" data-i18n="home">Return to Main Menu</button>
+      </div>
+      <div id="topic-selection">
+        <div class="practice-filters">
+          <div>
+            <label for="practice-grade" data-i18n="grade">Suggested grade</label>
+            <select id="practice-grade">
+              <option value="" data-i18n="allGrades">All grades</option>
+              <option value="7">Grade 7</option>
+              <option value="8">Grade 8</option>
+              <option value="9">Grade 9</option>
+            </select>
+          </div>
+          <div>
+            <label for="practice-category" data-i18n="category">Category</label>
+            <select id="practice-category"></select>
+          </div>
+          <div>
+            <label for="practice-topic-filter" data-i18n="topic">Topic</label>
+            <select id="practice-topic-filter"></select>
+          </div>
+          <div>
+            <label for="practice-difficulty" data-i18n="difficulty">Difficulty</label>
+            <select id="practice-difficulty"></select>
+          </div>
+        </div>
+        <div class="question-search">
+          <label for="practice-search" data-i18n="search">Search questions</label>
+          <input id="practice-search" type="search" autocomplete="off" maxlength="100" aria-describedby="search-help">
+          <p id="search-help" data-i18n="searchHint">Search by question ID, topic, or English or Chinese keyword. Grade, topic, and difficulty filters still apply.</p>
+        </div>
+        <p id="practice-availability" role="status"></p>
+        <button type="button" id="start-session" disabled data-i18n="start">Start Practice</button>
+      </div>
+      <div id="practice-session" hidden>
+        <button type="button" class="secondary" id="back-to-topics">Back to Topics</button>
+        <div class="practice-question" id="practice-question">
+        <div class="mission-progress">
+          <p id="practice-position"></p>
+          <progress id="practice-progress" value="0" aria-label="Practice questions completed" data-i18n-label="questionProgress"></progress>
+        </div>
+        <h3 id="practice-topic"></h3>
+        <p id="practice-skill"></p>
+        <p id="practice-sample" hidden data-i18n="sample">Sample question · Pending human review</p>
+        <p class="question" id="practice-prompt" tabindex="-1"></p>
+        <details class="practice-diagram" id="practice-diagram" hidden>
+          <summary id="practice-diagram-label" data-i18n="diagram">Diagram</summary>
+          <div id="practice-diagram-content"></div>
+        </details>
+        <form id="practice-form" aria-label="Answer form" data-i18n-label="practiceAnswerForm">
+          <div id="practice-interactive" hidden></div>
+          <div id="practice-numeric">
+            <label for="practice-answer" data-i18n="answer">Your answer</label>
+            <input id="practice-answer" type="text" autocomplete="off" aria-describedby="practice-answer-format practice-feedback">
+            <p id="practice-answer-format" data-i18n="answerFormat">Enter a number or fraction, such as 0.5 or 1/2.</p>
+          </div>
+          <fieldset id="practice-choice" aria-describedby="practice-feedback" hidden>
+            <legend data-i18n="chooseAnswer">Choose one answer</legend>
+            <div id="practice-options"></div>
+          </fieldset>
+          <div class="actions">
+            <button type="submit" data-i18n="submit">Submit Answer</button>
+            <button type="button" class="secondary" id="practice-hint-button" aria-controls="practice-hint" aria-expanded="false" data-i18n="hint">Hint</button>
+            <button type="button" class="secondary" id="show-practice-solution" hidden data-i18n="showSolution">Show Solution</button>
+          </div>
+          <p id="practice-feedback" role="status"></p>
+        </form>
+        <p class="hint" id="practice-hint" hidden></p>
+        <div class="success" id="practice-result" hidden>
+          <h4 id="practice-outcome" tabindex="-1"></h4>
+          <ol id="practice-explanation"></ol>
+          <button type="button" id="next-practice-question">Next Question</button>
+        </div>
+        </div>
+        <div class="success" id="practice-summary" hidden>
+          <h3 id="practice-summary-title" tabindex="-1" data-i18n="practiceComplete">Practice Complete!</h3>
+          <p id="practice-summary-score"></p>
+        </div>
+      </div>
+    </section>
+    <section class="practice-screen" id="review-screen" aria-labelledby="review-title" hidden>
+      <div class="screen-toolbar">
+        <h2 id="review-title" tabindex="-1" data-i18n="review">Wrong Answer Review</h2>
+        <button type="button" class="secondary" id="review-home" data-i18n="home">Return to Main Menu</button>
+      </div>
+      <div class="practice-filters">
+        <div>
+          <label for="review-grade" data-i18n="grade">Suggested grade</label>
+          <select id="review-grade"></select>
+        </div>
+        <div>
+          <label for="review-category" data-i18n="category">Category</label>
+          <select id="review-category"></select>
+        </div>
+        <div>
+          <label for="review-topic" data-i18n="topic">Topic</label>
+          <select id="review-topic"></select>
+        </div>
+        <div>
+          <label for="review-status" data-i18n="reviewStatus">Review status</label>
+          <select id="review-status"></select>
+        </div>
+      </div>
+      <p id="review-empty" role="status" hidden></p>
+      <div class="review-list" id="review-list"></div>
+    </section>
+    <section class="practice-screen" id="dashboard-screen" aria-labelledby="dashboard-title" hidden>
+      <div class="screen-toolbar">
+        <h2 id="dashboard-title" tabindex="-1" data-i18n="dashboard">Learning Dashboard</h2>
+        <button type="button" class="secondary" id="dashboard-home" data-i18n="home">Return to Main Menu</button>
+      </div>
+      <p id="dashboard-empty" data-i18n="dashboardEmpty">Your dashboard is empty. Answer a question in Practice to start tracking your learning.</p>
+      <dl class="dashboard-stats" id="dashboard-stats"></dl>
+      <p class="local-info" data-i18n="counting">Accuracy is correct attempts divided by all valid Practice and Review attempts. A question can be attempted more than once.</p>
+      <h3 data-i18n="categoryResults">Results by category</h3>
+      <div class="dashboard-table" tabindex="0" role="region" aria-label="Results by category" data-i18n-label="categoryResults">
+        <table>
+          <thead><tr>
+            <th scope="col" data-i18n="category">Category</th>
+            <th scope="col" data-i18n="attempts">Total attempts</th>
+            <th scope="col" data-i18n="correctAttempts">Correct attempts</th>
+            <th scope="col" data-i18n="incorrectAttempts">Incorrect attempts</th>
+            <th scope="col" data-i18n="accuracy">Accuracy</th>
+          </tr></thead>
+          <tbody id="category-results"></tbody>
+        </table>
+      </div>
+      <h3 data-i18n="recent">Recent Practice sessions</h3>
+      <p id="history-empty" data-i18n="historyEmpty">No completed Practice sessions yet.</p>
+      <ul id="session-history"></ul>
+      <p class="local-info" data-i18n="localInfo">Progress is saved in this browser on this device. Clearing browser storage can erase it. Other browsers and devices keep separate records.</p>
+      <fieldset class="data-tools">
+        <legend data-i18n="dataSettings">Learning data</legend>
+        <p id="backup-help" data-i18n="backupHelp">Export a private backup or import a previous backup. Import replaces all current learning data and the saved language.</p>
+        <div class="screen-actions">
+          <button type="button" id="export-learning" data-i18n="exportData">Export Learning Data</button>
+          <button type="button" class="secondary" id="import-learning" aria-describedby="backup-help" data-i18n="importData">Import Learning Data</button>
+          <input type="file" id="learning-backup-file" accept=".json,application/json" hidden>
+          <button type="button" class="secondary" id="reset-learning" data-i18n="resetData">Reset Learning Data</button>
+        </div>
+        <p id="reset-notice" role="status" aria-atomic="true"></p>
+      </fieldset>
+    </section>
+  </main>
+</body>
+</html>
